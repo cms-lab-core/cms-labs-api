@@ -489,9 +489,20 @@ func (k *KubernetesAdminQuery) sessionFromNamespace(
 			return SessionRecord{}, fmt.Errorf("list session topology: %w", listErr)
 		}
 		if len(topologies.Items) > 0 {
-			ready, _, _ := unstructured.NestedBool(topologies.Items[0].Object, "status", "topologyReady")
-			state, _, _ := unstructured.NestedString(topologies.Items[0].Object, "status", "topologyState")
+			topology := &topologies.Items[0]
+			ready, _, _ := unstructured.NestedBool(topology.Object, "status", "topologyReady")
+			state, _, _ := unstructured.NestedString(topology.Object, "status", "topologyState")
 			record.TopologyReady = ready
+			if ready && topology.GetAnnotations()[NATAddressPairAnnotation] == "true" {
+				var syncErr error
+				record.TopologyReady, syncErr = k.syncNATAddressPair(ctx, namespace.Name, topology.GetName())
+				if !record.TopologyReady {
+					record.Message = "waiting for the lab NAT address pair"
+				}
+				if syncErr != nil && k.Logger != nil {
+					k.Logger.Warn().Err(syncErr).Str("namespace", namespace.Name).Msg("configure lab NAT address pair")
+				}
+			}
 			switch state {
 			case "deployfailed":
 				record.Phase = SessionPhaseFailed

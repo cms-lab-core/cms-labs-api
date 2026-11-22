@@ -78,6 +78,11 @@ func (u *TopologiesGetUC) Execute(dto TopologiesGetInputDTO) (TopologiesGetOutpu
 			if spec, ok := topoData["spec"].(map[string]interface{}); ok {
 				if definition, ok := spec["definition"].(map[string]interface{}); ok {
 					if clab, ok := definition["containerlab"].(string); ok {
+						metadata, _ := topoData["metadata"].(map[string]any)
+						annotations, _ := metadata["annotations"].(map[string]any)
+						if annotations[queries.NATAddressPairAnnotation] == "true" {
+							clab = topologyWithoutManagement(clab)
+						}
 						containerlabContent = clab
 					}
 				}
@@ -113,4 +118,32 @@ func (u *TopologiesGetUC) Execute(dto TopologiesGetInputDTO) (TopologiesGetOutpu
 		Services:    services,
 		TTYD:        ttyd,
 	}, nil
+}
+
+func topologyWithoutManagement(content string) string {
+	var definition map[string]any
+	if err := yaml.Unmarshal([]byte(content), &definition); err != nil {
+		return ""
+	}
+	delete(definition, "mgmt")
+	topology, _ := definition["topology"].(map[string]any)
+	stripManagement := func(config any) {
+		node, _ := config.(map[string]any)
+		delete(node, "mgmt-ipv4")
+		delete(node, "mgmt-ipv6")
+		delete(node, "mgmt-intf")
+		delete(node, "mgmt-net")
+	}
+	stripManagement(topology["defaults"])
+	for _, section := range []string{"nodes", "kinds"} {
+		nodes, _ := topology[section].(map[string]any)
+		for _, config := range nodes {
+			stripManagement(config)
+		}
+	}
+	rendered, err := yaml.Marshal(definition)
+	if err != nil {
+		return ""
+	}
+	return string(rendered)
 }
