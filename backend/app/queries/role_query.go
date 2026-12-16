@@ -141,8 +141,8 @@ func (q *RoleQueries) Upsert(entity *models.Role) error {
 	q.DB.Where("id = ? or code = ?", entity.ID, entity.Code).Find(&entityDB)
 	if entityDB.ID != 0 {
 		// Update
-		q.Logger.Debug().Msg(fmt.Sprintf("ServiceCardQueries: entity update: %+v", entityDB))
-		q.Logger.Info().Msg(fmt.Sprintf("ServiceCardQueries: entity update id=%+v", entityDB.ID))
+		q.Logger.Debug().Msg(fmt.Sprintf("RoleQueries: entity update: %+v", entityDB))
+		q.Logger.Info().Msg(fmt.Sprintf("RoleQueries: entity update id=%+v", entityDB.ID))
 		entity.ID = entityDB.ID
 		entity.CreatedAt = entityDB.CreatedAt
 		entity.UpdatedAt = time.Now().UTC()
@@ -150,8 +150,8 @@ func (q *RoleQueries) Upsert(entity *models.Role) error {
 		return result.Error
 	} else {
 		// Create
-		q.Logger.Debug().Msg(fmt.Sprintf("ServiceCardQueries: entity create: %+v", entity))
-		q.Logger.Info().Msg(fmt.Sprintf("ServiceCardQueries: entity create name=%+v", entity.Name))
+		q.Logger.Debug().Msg(fmt.Sprintf("RoleQueries: entity create: %+v", entity))
+		q.Logger.Info().Msg(fmt.Sprintf("RoleQueries: entity create name=%+v", entity.Name))
 		entity.ID = 0
 		entity.CreatedAt = time.Now().UTC()
 		entity.UpdatedAt = time.Now().UTC()

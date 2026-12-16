@@ -45,7 +45,7 @@ dev:
 	./CI-CD/dev.sh
 
 dev-deps-up:
-	$(DEV_COMPOSE) up -d db vault
+	$(DEV_COMPOSE) up -d db
 
 dev-cluster-up:
 	./k8s/local-kind/up.sh --dev

@@ -55,19 +55,6 @@ export const LTIAttemptsPageCreate = lazy(() =>
 export const LTIAttemptsPageEdit = lazy(() =>
   import('@/app/(app)/lti-attempts/page').then((module) => ({ default: module.LTIAttemptsPageEdit }))
 );
-export const ServiceCardsPage = lazy(() =>
-  import('@/app/(app)/service-cards/page').then((module) => ({ default: module.ServiceCardsPage }))
-);
-export const ServiceCardsPageEdit = lazy(() =>
-  import('@/app/(app)/service-cards/page').then((module) => ({ default: module.ServiceCardsPageEdit }))
-);
-export const TargetsPage = lazy(() =>
-  import('@/app/(app)/targets/page').then((module) => ({ default: module.TargetsPage }))
-);
-export const TargetsPageEdit = lazy(() =>
-  import('@/app/(app)/targets/page').then((module) => ({ default: module.TargetsPageEdit }))
-);
-
 export const RouteSuspense = ({ children }: PropsWithChildren) => (
   <Suspense
     fallback={

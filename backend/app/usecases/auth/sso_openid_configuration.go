@@ -56,7 +56,7 @@ func (u *SSOOpenidConfiguration) Execute(inputDTO SSOOpenidConfigurationInputDTO
 		IdTokenSigningAlgValuesSupported:  []string{"RS256"},
 		ScopesSupported:                   []string{"default", "openid", "email", "profile"},
 		TokenEndpointAuthMethodsSupported: []string{"client_secret_post", "client_secret_basic"},
-		CodeChallengeMethodsSupported:     []string{"PS256"},
+		CodeChallengeMethodsSupported:     []string{"S256"},
 		GrantTypesSupported:               []string{"authorization_code", "implicit"},
 	}, nil
 }

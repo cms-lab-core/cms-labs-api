@@ -132,17 +132,8 @@ JWT_REFRESH_KEY_EXPIRE_HOURS_COUNT
 
 Смотри пример в файле [.env.test](.env.test)
 
-Для аддонов используй
+Перед обновлением до миграции 000021 остановите запись в Core и сделайте полный mysqldump. Миграция удаляет таблицы сервисов и их связи с токенами. Порядок переноса и восстановления описан в cms-labs-services/docs/MIGRATION.md.
 
-```shell
-# Addons Configuration
-ADDONS_PATH_CONFIG=addon-simple.json
-```
-
-```shell
-# Подключение к серверам proxmox
-PROXMOX_PATH_CONFIG=proxmox-simple.json
-```
 ## ⚙️ Тесты & Линтер
 
 ```bash

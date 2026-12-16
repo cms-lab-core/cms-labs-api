@@ -36,10 +36,8 @@ const ru = {
     Users: 'Пользователи',
     Roles: 'Роли',
     Servers: 'Серверы',
-    Targets: 'Карта',
     Collapse: 'Свернуть',
     CurlRequests: 'API',
-    ServiceCards: 'Сервисы',
     AuthProviders: 'Идентификации',
     LTIRouting: 'Маршруты LTI',
     LTIAttempts: 'Попытки LTI',
@@ -196,22 +194,6 @@ const ru = {
         { name: 'НАЗВАНИЕ', uid: 'name' },
         { name: 'ДЕЙСТВИЕ', uid: 'actions' }
       ]
-    },
-    ServiceCardsTable: {
-      Title: 'Сервисы',
-      ButtonAdd: 'Создать',
-      ButtonEdit: 'Редактировать',
-      Columns: [
-        { name: 'ID', uid: 'id' },
-        { name: 'НАЗВАНИЕ', uid: 'name' },
-        { name: 'ПОЗИЦИЯ', uid: 'order' },
-        { name: 'АКТИВЕН', uid: 'is_active' },
-        { name: 'ДЕЙСТВИЕ', uid: 'actions' }
-      ],
-      ColumnStatus: {
-        Activated: 'Активен',
-        Deactivated: 'Деактивирован'
-      }
     }
   },
   Forms: {
@@ -397,21 +379,6 @@ const ru = {
       Description: 'Данная роль отключится у всех пользователей'
     }
   },
-  ServiceCards: {
-    FieldID: 'ID',
-    FieldImageURL: 'URL для картинки',
-    FieldURL: 'URL для перехода',
-    FieldIsActive: 'Активный',
-    FieldName: 'Название',
-    FieldDescription: 'Описание',
-    FieldOrder: 'Сортировка',
-    FieldCreatedAt: 'Создан в',
-    FieldUpdatedAt: 'Обновлен в',
-    DeletePopup: {
-      Title: 'Удаление сущности Service Card',
-      Description: 'При удалении сервис перестанет отображаться на главном экране'
-    }
-  },
   ServersQueue: {
     RoundRobinChart: {
       Title: 'PNET распределение'
@@ -471,115 +438,6 @@ const ru = {
     Title: 'Доступ запрещен',
     Description: 'Извините, доступ для просмотра этой страницы запрещен с вашей ролью',
     Button: 'Вернуться назад'
-  },
-  Target: {
-    Title: 'Карта сервисов',
-    ButtonAdd: 'Создать',
-    SearchBar: 'Поиск',
-    ButtonEdit: 'Редактировать',
-    FieldID: 'ID',
-    FieldName: 'Название',
-    FieldDescription: 'Описание',
-    FieldType: 'Тип',
-    FieldTags: 'Теги',
-    FieldLinks: 'Ссылки',
-    FieldCreatedAt: 'Создано',
-    FieldUpdatedAt: 'Обновлено',
-    FieldSynchronizedAt: 'Синхронизировано',
-    Types: {
-      server: 'Сервер',
-      virtual: 'Виртуальный сервер',
-      service: 'Сервис',
-      module: 'Модуль'
-    },
-    Relation: {
-      Title: 'Связи',
-      Parent: 'Родитель',
-      AddParent: 'Добавить связь',
-      RemoveParent: 'Удалить связь',
-      SelectParent: 'Выберите связь',
-      NoParents: 'Нет связей'
-    },
-    Addon: {
-      Title: 'Дополнения',
-      Connect: 'Подключить',
-      NoAddons: 'Нет подключенных дополнений',
-      ConnectTitle: 'Подключить дополнение',
-      Name: 'Название',
-      Type: 'Тип',
-      Disconnect: 'Отключить',
-      Reset: 'Сбросить',
-      ResetTitle: 'Перевыпустить токены',
-      ResetDescription: 'Токены доступа будут пересозданы. Данные в ресурсе не будут изменены или удалены. Продолжить?',
-      SelectAddon: 'Выберите дополнение',
-      DeleteRequest: 'Запрос на удаление',
-      DeleteConfirmStep1: 'Сделать бекап данных',
-      DeleteConfirmStep2: 'Полностью очистить данные приложения',
-      DeleteConfirmStep3: 'Дополнение безвозвратно будет удалено и не доступно к восстановлению',
-      DeleteConfirmWarning: 'Вы уверены, что хотите удалить это дополнение?',
-      DeleteConfirmButton: 'Да, удалить',
-      DeleteCancelButton: 'Отмена',
-      DeletePendingMessage: 'Ожидание подтверждения удаления от другого пользователя',
-      DeleteRequestedBy: 'Удаление запрошено пользователем',
-      DeleteConfirmRequired: 'Требуется подтверждение удаления',
-      Config: 'Конфигурация',
-      DatabaseSize: 'Использовано',
-      Cluster: 'Кластер',
-      Namespace: 'Пространство имен',
-      Registry: 'Реестр образов',
-      ApiKeyInVault: 'API ключ в Vault',
-      RotateCredentials: 'Перевыпустить ключи',
-      RotateCredentialsTitle: 'Перевыпуск ключей',
-      RotateCredentialsDescription:
-        'Ключи и пароли будут пересозданы. Старые ключи станут недействительны. Продолжить?',
-      RevokeDeleteRequest: 'Отозвать запрос на удаление',
-      RevokeDeleteRequestTitle: 'Отзыв запроса на удаление',
-      RevokeDeleteRequestDescription: 'Запрос на удаление будет отменён. Продолжить?',
-      Expires: 'Действителен до'
-    },
-    User: {
-      Title: 'Пользователи',
-      AddTitle: 'Добавить пользователя',
-      EditTitle: 'Редактирование прав',
-      Add: 'Добавить пользователя',
-      Remove: 'Удалить',
-      Email: 'Почта',
-      Roles: 'Роли',
-      UserLabel: 'Пользователь',
-      UserPlaceholder: 'Начните вводить имя',
-      RolesLabel: 'Роли',
-      SelectUser: 'Выберите пользователя',
-      SelectRole: 'Выберите роль',
-      AddButton: 'Добавить пользователя',
-      NoUsers: 'Нет привязанных пользователей',
-      NoRoles: 'Нет ролей'
-    },
-    Roles: [
-      {
-        key: 'vault_viewer',
-        value: 'Просмотр Vault'
-      },
-      {
-        key: 'vault_writer',
-        value: 'Запись в Vault'
-      },
-      {
-        key: 'editor',
-        value: 'Редактор'
-      },
-      {
-        key: 'nominal',
-        value: 'Номинальный'
-      },
-      {
-        key: 'harbor_access',
-        value: 'Доступ в Harbor'
-      }
-    ],
-    DeletePopup: {
-      Title: 'Удалить target',
-      Description: 'Вы уверены, что хотите удалить этот объект?'
-    }
   },
   LabCatalog: {
     Title: 'Лабораторные работы',

@@ -9,6 +9,11 @@
 Монорепозиторий CMS Labs: Go backend, Clabgate, PNETLab addon, frontend и Kubernetes-конфигурация.
 Основной адрес проекта: <https://github.com/cms-lab-core/cms-labs-api>.
 
+> [!WARNING]
+> **Перед обновлением до v1.21.0** сделайте полный дамп MySQL и выполните [перенос в CMS Labs Services](https://github.com/cms-lab-core/cms-labs-services/blob/v1.0.0/docs/MIGRATION.md).
+> При старте backend миграция `000021_extract_services.sql` удаляет таблицы карты, карточек, подключений и прав. Откат миграции восстанавливает только структуру.
+> [Отдельная панель](https://github.com/cms-lab-core/cms-labs-services) использует Core для входа по OpenID Connect.
+
 Контейнеры публикуются в GitHub Container Registry:
 
 - `ghcr.io/cms-lab-core/cms-labs-api/backend`;

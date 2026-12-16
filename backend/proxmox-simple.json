@@ -1,8 +1,0 @@
-{
-  "servers": [
-    {
-      "url": "http://localhost:443/api2/json",
-      "token": "username@pam!username=guid"
-    }
-  ]
-}

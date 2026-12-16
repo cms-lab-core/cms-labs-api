@@ -21,12 +21,8 @@ import {
   RouteSuspense,
   ServersPage,
   ServersPageEdit,
-  ServiceCardsPage,
-  ServiceCardsPageEdit,
   SessionPage,
   SessionWorkspaceRedirectPage,
-  TargetsPage,
-  TargetsPageEdit,
   TopologyPageView
 } from '@/app/routes/lazy-pages';
 
@@ -55,12 +51,6 @@ const RoutesAdmin = () => {
         <Route path={RoutesLocation.servers()} element={<ServersPage />} />
         <Route path={RoutesLocation.serversEdit()} element={<ServersPageEdit />} />
         <Route path={RoutesLocation.serversCreate()} element={<ServersPageEdit />} />
-        <Route path={RoutesLocation.serviceCards()} element={<ServiceCardsPage />} />
-        <Route path={RoutesLocation.serviceCardsEdit()} element={<ServiceCardsPageEdit />} />
-        <Route path={RoutesLocation.serviceCardsCreate()} element={<ServiceCardsPageEdit />} />
-        <Route path={RoutesLocation.targets()} element={<TargetsPage />} />
-        <Route path={RoutesLocation.targetsEdit()} element={<TargetsPageEdit />} />
-        <Route path={RoutesLocation.targetsCreate()} element={<TargetsPageEdit />} />
         <Route path={RoutesLocation.session()} element={<SessionPage />} />
         <Route path={RoutesLocation.sessionWorkspace()} element={<SessionWorkspaceRedirectPage />} />
         <Route path={RoutesLocation.sessionTopologyLegacy()} element={<TopologyPageView />} />
