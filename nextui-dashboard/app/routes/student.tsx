@@ -8,8 +8,6 @@ import {
   RouteSuspense,
   SessionPage,
   SessionWorkspaceRedirectPage,
-  TargetsPage,
-  TargetsPageEdit,
   TopologyPageView
 } from '@/app/routes/lazy-pages';
 
@@ -21,9 +19,6 @@ const RoutesStudent = () => {
         <Route path={RoutesLocation.login()} element={<LoginPage />} />
         <Route path={RoutesLocation.home()} element={<LabCatalogPage />} />
         <Route path={RoutesLocation.labs()} element={<LabCatalogPage />} />
-        <Route path={RoutesLocation.targets()} element={<TargetsPage />} />
-        <Route path={RoutesLocation.targetsEdit()} element={<TargetsPageEdit />} />
-        <Route path={RoutesLocation.targetsCreate()} element={<TargetsPageEdit />} />
         <Route path={RoutesLocation.ltiRedirect()} element={<LTIAttemptsPageCreate />} />
         <Route path={RoutesLocation.ltiRedirectCreate()} element={<LTIAttemptsPageCreate />} />
         <Route path={RoutesLocation.session()} element={<SessionPage />} />

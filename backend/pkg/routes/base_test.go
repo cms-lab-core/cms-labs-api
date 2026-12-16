@@ -16,7 +16,6 @@ import (
 
 	json "github.com/goccy/go-json"
 
-	"github.com/cms-lab-core/cms-labs-api/backend/app/addons/vault"
 	"github.com/cms-lab-core/cms-labs-api/backend/app/di"
 	"github.com/cms-lab-core/cms-labs-api/backend/app/models"
 	"github.com/cms-lab-core/cms-labs-api/backend/pkg/configs"
@@ -171,11 +170,6 @@ func NewTestHTTP() *TestHTTP {
 		return resty.NewWithClient(
 			&http.Client{Transport: gock.DefaultTransport},
 		)
-	}
-
-	// Inject Vault mock
-	di.NewVaultClient = func() vault.ClientInterface {
-		return &vault.MockVaultClient{}
 	}
 
 	// Define a new Fiber app.

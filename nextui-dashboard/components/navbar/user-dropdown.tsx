@@ -29,10 +29,6 @@ export const UserDropdown = () => {
     navigate(RoutesLocation.language());
   }, [navigate]);
 
-  const handleToServicesCards = useCallback(() => {
-    navigate(RoutesLocation.serviceCards());
-  }, [navigate]);
-
   const handleToPasswordChange = useCallback(() => {
     navigate(RoutesLocation.profileChangePassword());
   }, [navigate]);
@@ -62,9 +58,6 @@ export const UserDropdown = () => {
         </DropdownItem>
         <DropdownItem key='language' onPress={handleChangeLanguage}>
           {locale.UserNavBar.LanguageChange}
-        </DropdownItem>
-        <DropdownItem key='services' onPress={handleToServicesCards}>
-          {locale.Sidebar.ServiceCards}
         </DropdownItem>
         <DropdownItem key='logout' color='danger' className='text-danger' onPress={handleLogout}>
           {locale.UserNavBar.Logout}

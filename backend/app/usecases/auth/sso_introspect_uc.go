@@ -83,7 +83,7 @@ func (u *SSOIntrospectUC) ByAccess(inputDTO SSOIntrospectInputDTO) (*SSOTokenInt
 	introspect.ClientID = tokenData.Aud
 	introspect.Sub = tokenData.Sub
 	introspect.Exp = tokenData.Exp
-	attempt, err := u.TokenAttemptQueries.GetByParams(&userID, tokenData.ServerID, nil)
+	attempt, err := u.TokenAttemptQueries.GetByParams(&userID, tokenData.ServerID)
 	if err != nil {
 		introspect.Active = false
 		return introspect, nil

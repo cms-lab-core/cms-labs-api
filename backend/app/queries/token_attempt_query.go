@@ -1,8 +1,6 @@
 package queries
 
 import (
-	"fmt"
-
 	"github.com/rs/zerolog"
 
 	"github.com/cms-lab-core/cms-labs-api/backend/app/models"
@@ -41,61 +39,23 @@ func (q *TokenAttemptQueries) GetByAuthCode(code string) (models.TokenAttempt, e
 }
 
 func (q *TokenAttemptQueries) Upsert(entity *models.TokenAttempt) error {
-	err := q.DeleteByParams(entity.UserID, entity.ServerID, entity.TargetID)
-	if err != nil {
-		return nil
+	if entity.UserID != nil && entity.ServerID != nil {
+		if err := q.DB.Where("user_id = ? AND server_id = ?", *entity.UserID, *entity.ServerID).Delete(&models.TokenAttempt{}).Error; err != nil {
+			return err
+		}
 	}
-	result := q.DB.Create(entity)
-	q.Logger.Debug().Msg(fmt.Sprintf("TokenAttemptQueries: entity create: %+v", entity))
-	q.Logger.Info().Msg(fmt.Sprintf(
-		"TokenAttemptQueries: entity create user_id=%v, target_id=%v",
-		entity.UserID,
-		entity.TargetID,
-	),
-	)
-	return result.Error
+	return q.DB.Create(entity).Error
 }
 
-func (q *TokenAttemptQueries) GetByParams(userID *uint, serverID *uint, targetID *string) (models.TokenAttempt, error) {
-	entity := models.TokenAttempt{}
+func (q *TokenAttemptQueries) GetByParams(userID, serverID *uint) (models.TokenAttempt, error) {
+	var entity models.TokenAttempt
 	if serverID != nil && userID != nil {
-		q.DB.Where("user_id = ?", *userID).Where("server_id = ?", *serverID).
-			Limit(1).Find(&entity)
-	} else if targetID != nil && userID != nil {
-		q.DB.Where("user_id = ?", *userID).Where("target_id = ?", *targetID).
-			Limit(1).Find(&entity)
+		if err := q.DB.Where("user_id = ? AND server_id = ?", *userID, *serverID).Limit(1).Find(&entity).Error; err != nil {
+			return entity, err
+		}
 	}
-
 	if entity.ID == 0 {
 		return entity, TokenAttemptNotFoundError
 	}
 	return entity, nil
-}
-
-func (q *TokenAttemptQueries) DeleteByParams(userID *uint, serverID *uint, targetID *string) error {
-	if serverID != nil && userID != nil {
-		_ = q.DB.Where("user_id = ?", *userID).Where("server_id = ?", *serverID).Delete(
-			&models.TokenAttempt{},
-		)
-		q.Logger.Info().Msg(
-			fmt.Sprintf(
-				"TokenAttemptQueries: delete token by user_id=%+v server_id=%+v",
-				*userID,
-				*serverID,
-			),
-		)
-	}
-	if targetID != nil && userID != nil {
-		_ = q.DB.Where("user_id = ?", *userID).Where("target_id = ?", *targetID).Delete(
-			&models.TokenAttempt{},
-		)
-		q.Logger.Info().Msg(
-			fmt.Sprintf(
-				"TokenAttemptQueries: delete token by user_id=%+v target_id=%+v",
-				*userID,
-				*targetID,
-			),
-		)
-	}
-	return nil
 }

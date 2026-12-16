@@ -1,13 +1,13 @@
 import React from 'react';
 import { Sidebar } from './sidebar.styles';
-import { ServicesDropdown } from './services-dropdown';
+import { CmsIcon } from '../icons/cms-icon';
 import { SidebarItem } from './sidebar-item';
 import { SidebarMenu } from './sidebar-menu';
 import { useSidebarContext } from '../layout/layout-context';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import useLanguageBrowser from '@/helpers/locale';
 import { RoutesLocation } from '@/components/routes';
-import { BookOpen, ChevronLeft, ChevronRight, House, KeyRound, Map, Server, Split, Users } from 'lucide-react';
+import { BookOpen, ChevronLeft, ChevronRight, House, KeyRound, Server, Split, Users } from 'lucide-react';
 import { UserDropdown } from '@/components/navbar/user-dropdown';
 import { useUserProfile } from '@/components/providers/auth-jwt/hooks';
 import { useIsLabCatalogVisible } from '@/helpers/queries/lab_catalog/use-is-lab-catalog-visible';
@@ -25,7 +25,15 @@ export const SidebarWrapper = () => {
     <aside className='h-screen z-[20] sticky top-0'>
       <div>
         <div className={Sidebar.Header({ collapsed })}>
-          <ServicesDropdown />
+          <Link to='/' className='flex items-center gap-2' aria-label={locale.CompaniesDropdown.Title}>
+            <CmsIcon />
+            {!collapsed && (
+              <div className='flex flex-col'>
+                <strong className='text-xl font-medium'>{locale.CompaniesDropdown.Title}</strong>
+                <span className='text-xs text-default-500'>{locale.CompaniesDropdown.Description}</span>
+              </div>
+            )}
+          </Link>
         </div>
         <div className='flex flex-col justify-between h-full'>
           <div className={Sidebar.Body()}>
@@ -68,12 +76,6 @@ export const SidebarWrapper = () => {
                   title={locale.Sidebar.Servers}
                   icon={<Server className='w-5 h-5 stroke-[#969696]' />}
                   href={RoutesLocation.servers()}
-                />
-                <SidebarItem
-                  isActive={pathname === RoutesLocation.targets()}
-                  title={locale.Sidebar.Targets}
-                  icon={<Map className='w-5 h-5 stroke-[#969696]' />}
-                  href={RoutesLocation.targets()}
                 />
               </SidebarMenu>
             )}

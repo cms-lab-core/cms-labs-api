@@ -14,13 +14,10 @@ type AppConfigModel struct {
 	// LabCatalog gates the laboratory catalog API. It is off unless
 	// LAB_CATALOG_ENABLED=true, so a deployment without imported laboratories
 	// serves an empty catalog instead of exposing the section.
-	LabCatalog        bool
-	Server            *connection.ServerConfig
-	DB                *connection.DBConfig
-	Vault             *connection.Vault
-	JWT               *JWTConfig
-	AddonsConfig      *connection.AddonsConfig
-	ProxmoxSyncConfig *connection.ProxmoxSyncConfig
+	LabCatalog bool
+	Server     *connection.ServerConfig
+	DB         *connection.DBConfig
+	JWT        *JWTConfig
 }
 
 func (c *AppConfigModel) Reload() {
@@ -65,16 +62,7 @@ func (c *AppConfigModel) Reload() {
 		AccessKey:  jwtAccess,
 		RefreshKey: jwtRefresh,
 	}
-	c.Vault = &connection.Vault{
-		VaultAddr:  os.Getenv("VAULT_ADDR"),
-		VaultToken: os.Getenv("VAULT_TOKEN"),
-	}
-	c.AddonsConfig = connection.GetAddonsConfig(
-		os.Getenv("ADDONS_PATH_CONFIG"),
-	)
-	c.ProxmoxSyncConfig = connection.GetProxmoxConfig(
-		os.Getenv("PROXMOX_PATH_CONFIG"),
-	)
+
 }
 
 func getEnvInt(name string) int {

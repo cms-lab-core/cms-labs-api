@@ -25,13 +25,8 @@ type Queries struct {
 	*queries.LTIRoutingQueries
 	*queries.LTIAttemptQueries
 	*queries.LTIRoomQueries
-	*queries.ServiceCardQueries
 	*queries.TokenAttemptQueries
 	*queries.RoleQueries
-	*queries.TargetUserQueries
-	*queries.TargetQueries
-	*queries.TargetAddonQueries
-	*queries.TargetRelationQueries
 }
 
 // OpenDBConnection func for opening database connection.
@@ -56,13 +51,8 @@ func OpenDBConnection(l *zerolog.Logger) (*Queries, error) {
 		LTIRoutingQueries:     &queries.LTIRoutingQueries{DB: db, Logger: l},
 		LTIAttemptQueries:     &queries.LTIAttemptQueries{DB: db, Logger: l},
 		LTIRoomQueries:        &queries.LTIRoomQueries{DB: db, Logger: l},
-		ServiceCardQueries:    &queries.ServiceCardQueries{DB: db, Logger: l},
 		TokenAttemptQueries:   &queries.TokenAttemptQueries{DB: db, Logger: l},
 		RoleQueries:           &queries.RoleQueries{DB: db, Logger: l},
-		TargetUserQueries:     &queries.TargetUserQueries{DB: db, Logger: l},
-		TargetQueries:         &queries.TargetQueries{DB: db, Logger: l},
-		TargetAddonQueries:    &queries.TargetAddonQueries{DB: db, Logger: l},
-		TargetRelationQueries: &queries.TargetRelationQueries{DB: db, Logger: l},
 	}, nil
 }
 

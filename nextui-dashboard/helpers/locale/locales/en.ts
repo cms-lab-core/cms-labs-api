@@ -36,10 +36,8 @@ const en = {
     Users: 'Users',
     Roles: 'Roles',
     Servers: 'Servers',
-    Targets: 'Map',
     Collapse: 'Collapse',
     CurlRequests: 'API',
-    ServiceCards: 'Services',
     AuthProviders: 'Auth providers',
     LTIRouting: 'LTI Routes',
     LTIAttempts: 'LTI Attempts',
@@ -196,22 +194,6 @@ const en = {
         { name: 'NAME', uid: 'name' },
         { name: 'ACTIONS', uid: 'actions' }
       ]
-    },
-    ServiceCardsTable: {
-      Title: 'Services',
-      ButtonAdd: 'Create',
-      ButtonEdit: 'Edit Service-Card',
-      Columns: [
-        { name: 'ID', uid: 'id' },
-        { name: 'NAME', uid: 'name' },
-        { name: 'ORDER', uid: 'order' },
-        { name: 'ACTIVE', uid: 'is_active' },
-        { name: 'ACTIONS', uid: 'actions' }
-      ],
-      ColumnStatus: {
-        Activated: 'Active',
-        Deactivated: 'Deactivated'
-      }
     }
   },
   Forms: {
@@ -396,21 +378,6 @@ const en = {
       Description: 'This role will be disabled for all user'
     }
   },
-  ServiceCards: {
-    FieldID: 'ID',
-    FieldImageURL: 'Image URL',
-    FieldURL: 'Redirect URL',
-    FieldIsActive: 'Active',
-    FieldName: 'Title',
-    FieldDescription: 'Description',
-    FieldOrder: 'Order',
-    FieldCreatedAt: 'Created at',
-    FieldUpdatedAt: 'Updated at',
-    DeletePopup: {
-      Title: 'Deleting a Service Card entity',
-      Description: 'When you delete the service, it will no longer be displayed on the main screen'
-    }
-  },
   ServersQueue: {
     RoundRobinChart: {
       Title: 'PNET distribution'
@@ -470,115 +437,6 @@ const en = {
     Title: 'Forbidden',
     Description: 'Sorry, access to view this page is denied with your role',
     Button: 'Go back'
-  },
-  Target: {
-    Title: 'Map services',
-    ButtonAdd: 'Create',
-    SearchBar: 'Search',
-    ButtonEdit: 'Edit',
-    FieldID: 'ID',
-    FieldName: 'Name',
-    FieldDescription: 'Description',
-    FieldType: 'Type',
-    FieldTags: 'Tags',
-    FieldLinks: 'Links',
-    FieldCreatedAt: 'Created',
-    FieldUpdatedAt: 'Updated',
-    FieldSynchronizedAt: 'Synchronized',
-    Types: {
-      server: 'Server',
-      virtual: 'Virtual Server',
-      service: 'Service',
-      module: 'Module'
-    },
-    Relation: {
-      Title: 'Relations',
-      Parent: 'Parent',
-      AddParent: 'Add relation',
-      RemoveParent: 'Remove relation',
-      SelectParent: 'Select relation',
-      NoParents: 'No relations'
-    },
-    Addon: {
-      Title: 'Addons',
-      Connect: 'Connect',
-      NoAddons: 'Not connected addons',
-      ConnectTitle: 'Connect addon',
-      Name: 'Name',
-      Type: 'Type',
-      Disconnect: 'Disconnect',
-      Reset: 'Reset',
-      ResetTitle: 'Reset tokens',
-      ResetDescription:
-        'Access tokens will be recreated. Data in the resource will not be changed or deleted. Continue?',
-      SelectAddon: 'Select addon',
-      DeleteRequest: 'Delete request',
-      DeleteConfirmStep1: 'Create backup of data',
-      DeleteConfirmStep2: 'Completely clear application data',
-      DeleteConfirmStep3: 'The addon will be permanently deleted and cannot be restored',
-      DeleteConfirmWarning: 'Are you sure you want to delete this addon?',
-      DeleteConfirmButton: 'Yes, delete',
-      DeleteCancelButton: 'Cancel',
-      DeletePendingMessage: 'Waiting for deletion confirmation from another user',
-      DeleteRequestedBy: 'Deletion requested by user',
-      DeleteConfirmRequired: 'Deletion confirmation required',
-      Config: 'Configuration',
-      DatabaseSize: 'Used',
-      Cluster: 'Cluster',
-      Namespace: 'Namespace',
-      Registry: 'Image registry',
-      ApiKeyInVault: 'API key in Vault',
-      RotateCredentials: 'Rotate credentials',
-      RotateCredentialsTitle: 'Rotate credentials',
-      RotateCredentialsDescription: 'Keys and passwords will be recreated. Old keys will become invalid. Continue?',
-      RevokeDeleteRequest: 'Revoke delete request',
-      RevokeDeleteRequestTitle: 'Revoke delete request',
-      RevokeDeleteRequestDescription: 'Delete request will be canceled. Continue?',
-      Expires: 'Expires'
-    },
-    User: {
-      Title: 'Users',
-      AddTitle: 'Add user',
-      EditTitle: 'Edit permissions',
-      Add: 'Add user',
-      Remove: 'Remove',
-      Email: 'Email',
-      Roles: 'Roles',
-      UserLabel: 'User',
-      UserPlaceholder: 'Start typing name',
-      RolesLabel: 'Roles',
-      SelectUser: 'Select user',
-      SelectRole: 'Select role',
-      AddButton: 'Add user',
-      NoUsers: 'No linked users',
-      NoRoles: 'No roles'
-    },
-    Roles: [
-      {
-        key: 'vault_viewer',
-        value: 'Vault Viewer'
-      },
-      {
-        key: 'vault_writer',
-        value: 'Vault Writer'
-      },
-      {
-        key: 'editor',
-        value: 'Editor'
-      },
-      {
-        key: 'nominal',
-        value: 'Nominal'
-      },
-      {
-        key: 'nominal',
-        value: 'Harbor Access'
-      }
-    ],
-    DeletePopup: {
-      Title: 'Delete target',
-      Description: 'Are you sure you want to delete this object?'
-    }
   },
   LabCatalog: {
     Title: 'Laboratory work',

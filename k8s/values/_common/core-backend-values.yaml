@@ -16,8 +16,6 @@ deployments:
         command: [ "bash", "-c" ]
         args:
           - |
-            fetch_secrets --path=addon --output=/var/run/secrets/app --filename=addon --formats=json
-            fetch_secrets --path=proxmox --output=/var/run/secrets/app --filename=proxmox --formats=json
             fetch_secrets --path=backend --output=/var/run/secrets/app --formats=env
     containers:
       - name: core-backend
@@ -57,32 +55,6 @@ deployments:
           failureThreshold: 2
 
 cronJobs:
-  proxmox-sync:
-    schedule: "0 * * * *"
-    singleOnly: true
-    commandDurationAlert: 300
-    commandMaxDuration: 600
-    backoffLimit: 3
-    initContainers:
-      - name: vault-init
-        image: harbor.k8s.cmslabs.ru/svc_cms_labs/images/vault-inject
-        imageTag: latest
-        command: [ "bash", "-c" ]
-        args:
-          - |
-            fetch_secrets --path=addon --output=/var/run/secrets/app --filename=addon --formats=json
-            fetch_secrets --path=proxmox --output=/var/run/secrets/app --filename=proxmox --formats=json
-            fetch_secrets --path=backend --output=/var/run/secrets/app --formats=env
-    containers:
-      - name: proxmox-sync
-        args: [ "--task=proxmox_sync" ]
-        resources:
-          requests:
-            memory: "128Mi"
-            cpu: "100m"
-          limits:
-            memory: "250Mi"
-            cpu: "200m"
   grade-sync:
     schedule: "*/5 * * * *"
     singleOnly: true
@@ -96,11 +68,9 @@ cronJobs:
         command: [ "bash", "-c" ]
         args:
           - |
-            fetch_secrets --path=addon --output=/var/run/secrets/app --filename=addon --formats=json
-            fetch_secrets --path=proxmox --output=/var/run/secrets/app --filename=proxmox --formats=json
             fetch_secrets --path=backend --output=/var/run/secrets/app --formats=env
     containers:
-      - name: proxmox-sync
+      - name: grade-sync
         args: [ "--task=grade_sync" ]
         resources:
           requests:

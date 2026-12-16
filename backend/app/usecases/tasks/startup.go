@@ -4,7 +4,6 @@ import "errors"
 
 type StartupFiberUC struct {
 	UserDefaultCreateUC *UserDefaultCreateUC
-	ProxmoxSyncUC       *ProxmoxSyncUC
 	LTISyncResultUC     *LTISyncResultUC
 	DemoSeedUC          *DemoSeedUC
 }
@@ -14,9 +13,6 @@ func (u *StartupFiberUC) Startup(taskName *string, taskArgs ...string) (bool, er
 	_ = u.UserDefaultCreateUC.Execute()
 	if taskName == nil || *taskName == "" {
 		return false, nil
-	}
-	if *taskName == "proxmox_sync" {
-		return true, u.ProxmoxSyncUC.Execute()
 	}
 	if *taskName == "grade_sync" {
 		return true, u.LTISyncResultUC.Execute()
